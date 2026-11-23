@@ -70,6 +70,8 @@ impl MixEngine {
         self.live_midi_track = previous.live_midi_track;
         self.metronome = previous.metronome;
         std::mem::swap(&mut self.input, &mut previous.input);
+        // Device MIDI port names set by the audio host; the prepared mixer has none yet.
+        std::mem::swap(&mut self.midi_ports, &mut previous.midi_ports);
         for (id, strip) in &mut self.strips {
             let Some(old) = previous.strips.get_mut(id) else { continue };
             // A fader moved by this session change ramps from the level the live strip played.
@@ -89,6 +91,10 @@ impl MixEngine {
                 && transfer_slot(&mut strip.instrument, &mut old.instrument)
             {
                 std::mem::swap(&mut strip.held, &mut old.held);
+                // Notes and controllers held by live MIDI input stay with the instrument that
+                // plays them, so a session edit does not orphan their releases.
+                std::mem::swap(&mut strip.live, &mut old.live);
+                strip.clips_played = old.clips_played;
                 strip.chase = old.chase;
             }
             for (delay, old) in

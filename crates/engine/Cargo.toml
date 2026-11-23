@@ -18,6 +18,9 @@ plugin-hosts = [
 video = ["dep:soundcraft-video"]
 
 [dependencies]
+soundcraft-interchange.workspace = true
+craft-score.workspace = true
+craft-xml.workspace = true
 soundcraft-time.workspace = true
 craft-audio.workspace = true
 soundcraft-midi.workspace = true
@@ -38,6 +41,7 @@ craft-docpath.workspace = true
 winsafe = { version = "0.0.29", features = ["kernel"] }
 
 [dev-dependencies]
+cfb.workspace = true
 proptest.workspace = true
 zip.workspace = true
 

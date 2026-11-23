@@ -1,6 +1,6 @@
 //! The SoundCraft session document.
 //!
-//! Shared format implementation from craft-libs `6a86adb58a6e8e1929484a4514600ed54bca36dc`,
+//! Shared format implementation from craft-libs `33be35625e252cc4f06aa375b3b428521faea37d`,
 //! kept local by the mobile fork to preserve its stereo output balance field.
 //!
 //! A [`Session`] is pure data: tracks with playlists of clips, the mixer (inserts, sends, routing,
@@ -14,7 +14,9 @@ pub mod bundle;
 mod clip;
 mod ids;
 mod markers;
+mod midi_input;
 mod mixer;
+mod room_tone;
 mod session;
 mod source;
 mod track;
@@ -27,9 +29,11 @@ pub use bundle::{BUNDLE_EXTENSION, BundleError, BundleLimits, DEFAULT_BUNDLE_LIM
 pub use clip::{Clip, ClipContent, Fade, FadeShape};
 pub use ids::{BusId, ClipId, GroupId, MarkerId, SourceId, TrackId};
 pub use markers::{Group, MarkerKind, MemoryLocation};
+pub use midi_input::MidiInput;
 pub use mixer::{
     Bus, ChannelFormat, INSERT_SLOTS, Insert, Mixer, OutputPath, Route, SEND_SLOTS, SendSlot, Speaker, SurroundPan, fader_db_to_pos, fader_pos_to_db,
 };
+pub use room_tone::RoomTone;
 pub use session::{
     AutoName, BitDepthSetting, EditMode, EditState, FEET_FRAMES_START, MAX_COMMENT_CHARS, MAX_NAME_CHARS, SESSION_EXTENSION, Session, SessionError,
     Tool, TrackView, ZoomState, ZoomToggle, truncate_chars,
